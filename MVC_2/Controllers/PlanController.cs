@@ -24,11 +24,14 @@ namespace MVC_2.Controllers
             var plan = await _planRepository.GetPlanbyIdAsync(id, cancellationToken);
             if(plan is null || !plan.IsActive)
             {
+                TempData["ErrorMessage"] = "Plan Cannot be Edited";
                 return RedirectToAction(nameof(Index));
             }
             var hascurrentMemberShipsAsync = await _memberShipRepository.AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.Now, cancellationToken);
             if (hascurrentMemberShipsAsync)
             {
+                TempData["ErrorMessage"] = "Plan Cannot be Edited";
+
                 return RedirectToAction(nameof(Index));
             }
             return View(plan);
