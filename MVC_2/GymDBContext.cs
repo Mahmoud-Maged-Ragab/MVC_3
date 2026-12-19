@@ -6,6 +6,10 @@ namespace MVC_2
 {
     public class GymDBContext:DbContext
     {
+        public GymDBContext(DbContextOptions<GymDBContext> options) : base(options)
+        {
+
+        }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             optionsBuilder.UseSqlServer("Server=.;Database=GymDB;Trusted_Connection=True;TrustServerCertificate=True;");
